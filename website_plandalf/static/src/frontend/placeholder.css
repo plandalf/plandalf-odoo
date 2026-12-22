@@ -1,0 +1,6 @@
+/* Label an empty block for people who can edit the page. Visitors never see it. */
+html[data-editable] .s_pd_hint.d-none:only-child,
+html[data-translatable] .s_pd_hint.d-none:only-child {
+    display: block !important;
+    padding: 1rem;
+}

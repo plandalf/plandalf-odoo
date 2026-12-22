@@ -1,0 +1,61 @@
+<odoo>
+    <record id="settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.plandalf</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='website']" position="inside">
+                <block title="Plandalf" groups="base.group_system">
+                    <setting string="Plandalf host" help="Deadline timers require your shop's own Plandalf host.">
+                        <field name="plandalf_host"/>
+                    </setting>
+                    <setting string="Default mode" help="Add your site's address in Plandalf under Settings > Advanced > Test domains and connect a Stripe test account. Without both the checkout is live even when you choose Test.">
+                        <field name="plandalf_mode"/>
+                    </setting>
+                    <setting string="Load on every page"><field name="plandalf_everywhere"/></setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+    <template id="layout" inherit_id="website.layout" priority="99">
+        <xpath expr="//div[@id='wrapwrap']/main/t[@t-out='0']" position="replace">
+            <t t-if="not website or ((editable or translatable) and website._plandalf_placeholders())">
+                <t t-out="0"/>
+            </t>
+            <t t-else="">
+                <t t-set="pd_body"><t t-out="0"/></t>
+                <t t-set="pd" t-value="website._plandalf_page(pd_body)"/>
+                <t t-out="pd[0]"/>
+                <script t-if="pd[1]" t-att-src="pd[1]" async="async"></script>
+            </t>
+        </xpath>
+    </template>
+    <template id="s_pd_buy" name="Plandalf Buy button">
+        <div class="s_pd_buy" data-pd-open="modal" data-pd-size="standard" data-pd-align="start" data-name="Plandalf Buy button">
+            <span class="s_pd_hint d-none o_not_editable">Plandalf Buy button. To see it working, open this page in its own tab.</span>
+        </div>
+    </template>
+    <template id="s_pd_checkout" name="Plandalf Checkout on the page">
+        <div class="s_pd_checkout" data-name="Plandalf Checkout on the page">
+            <span class="s_pd_hint d-none o_not_editable">Plandalf Checkout on the page. To see it, open this page in its own tab.</span>
+        </div>
+    </template>
+    <template id="s_pd_timer" name="Plandalf Deadline timer">
+        <div class="s_pd_timer" data-pd-show="inline" data-name="Plandalf Deadline timer">
+            <span class="s_pd_hint d-none o_not_editable">Plandalf Deadline timer. To see it, open this page in its own tab.</span>
+        </div>
+    </template>
+    <template id="snippets" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
+            <t t-snippet="website_plandalf.s_pd_buy" string="Plandalf Buy button" t-thumbnail="/website_plandalf/static/description/icon.png">
+                <keywords>Open a Checkout when a visitor clicks.</keywords>
+            </t>
+            <t t-snippet="website_plandalf.s_pd_checkout" string="Plandalf Checkout on the page" t-thumbnail="/website_plandalf/static/description/icon.png">
+                <keywords>Display a Checkout directly in the page.</keywords>
+            </t>
+            <t t-snippet="website_plandalf.s_pd_timer" string="Plandalf Deadline timer" t-thumbnail="/website_plandalf/static/description/icon.png">
+                <keywords>Show a deadline using your shop’s own Plandalf host.</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>
