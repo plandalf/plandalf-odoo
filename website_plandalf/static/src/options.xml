@@ -52,11 +52,4 @@
         </BuilderRow>
         <p class="small px-3 pt-2 mb-2">Deadline timers need your own Plandalf host.</p>
     </t>
-    <t t-inherit="website.BuilderOptions" t-inherit-mode="extension">
-        <xpath expr="//t[@id='snippet_specific_options']" position="after">
-            <pd_buy template="website_plandalf.buy" selector=".s_pd_buy"/>
-            <pd_checkout template="website_plandalf.checkout" selector=".s_pd_checkout"/>
-            <pd_timer template="website_plandalf.timer" selector=".s_pd_timer"/>
-        </xpath>
-    </t>
 </templates>
