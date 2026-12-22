@@ -58,4 +58,46 @@
             </t>
         </xpath>
     </template>
+    <template id="options" inherit_id="website.snippet_options">
+        <xpath expr="//t[@t-set='so_content_addition_selector']" position="after">
+            <t t-set="so_content_addition_selector" t-value="so_content_addition_selector + ', .s_pd_buy, .s_pd_checkout, .s_pd_timer'"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <div data-selector=".s_pd_buy">
+                <we-input class="o_we_large" string="Checkout link" data-attribute-name="pdSlug" data-no-preview="true" data-select-data-attribute=""/>
+                <we-input class="o_we_large" string="Button text" data-attribute-name="pdLabel" data-no-preview="true" data-select-data-attribute=""/>
+                <we-select string="Opens as" data-attribute-name="pdOpen" data-no-preview="true">
+                    <we-button data-select-data-attribute="modal">Centred box</we-button>
+                    <we-button data-select-data-attribute="slideout">Panel from the side</we-button>
+                    <we-button data-select-data-attribute="bottom">Sheet from the bottom</we-button>
+                    <we-button data-select-data-attribute="fullscreen">Full screen</we-button>
+                </we-select>
+                <we-select string="Checkout size" data-attribute-name="pdSize" data-no-preview="true">
+                    <we-button data-select-data-attribute="standard">Standard</we-button>
+                    <we-button data-select-data-attribute="compact">Compact</we-button>
+                    <we-button data-select-data-attribute="wide">Wide</we-button>
+                    <we-button data-select-data-attribute="fullscreen">Full screen</we-button>
+                </we-select>
+                <we-input class="o_we_large" string="Timer slug" data-attribute-name="pdTimer" data-no-preview="true" data-select-data-attribute=""/>
+                <we-select string="Alignment" data-attribute-name="pdAlign" data-no-preview="true">
+                    <we-button data-select-data-attribute="start">Left</we-button>
+                    <we-button data-select-data-attribute="center">Centre</we-button>
+                    <we-button data-select-data-attribute="end">Right</we-button>
+                </we-select>
+                <div class="px-3 pt-2 mb-2">Deadline timers need your own Plandalf host.</div>
+            </div>
+            <div data-selector=".s_pd_checkout">
+                <we-input class="o_we_large" string="Checkout link" data-attribute-name="pdSlug" data-no-preview="true" data-select-data-attribute=""/>
+            </div>
+            <div data-selector=".s_pd_timer">
+                <we-input class="o_we_large" string="Timer slug" data-attribute-name="pdSlug" data-no-preview="true" data-select-data-attribute=""/>
+                <we-select string="Shows as" data-attribute-name="pdShow" data-no-preview="true">
+                    <we-button data-select-data-attribute="inline">In the page</we-button>
+                    <we-button data-select-data-attribute="bar">Floating bar</we-button>
+                    <we-button data-select-data-attribute="banner">Strip at the top of the page</we-button>
+                </we-select>
+                <div class="px-3 pt-2 mb-2">Deadline timers need your own Plandalf host.</div>
+            </div>
+        </xpath>
+    </template>
 </odoo>
